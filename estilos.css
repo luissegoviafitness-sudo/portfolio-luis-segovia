@@ -100,6 +100,14 @@ h3{font-size:1.2rem}
 .maqueta--cafe .maqueta__tarjetas span{background:linear-gradient(135deg,#f5e6d3,#e8c9a3)}
 .maqueta__boton{height:30px;width:45%;border-radius:999px;background:#7a4a26}
 
+/* capturas reales de cada web (mismo formato que el portfolio de Pablo: 1280x800 en jpg + webp 640/1280) */
+.captura{display:block;width:min(520px,100%);background:#fff;border-radius:14px;box-shadow:0 25px 50px -15px rgba(0,0,0,.55);overflow:hidden;transform:rotate(-1.5deg);transition:transform .4s}
+.proyecto:hover .captura{transform:rotate(0) scale(1.03)}
+.captura__barra{display:flex;gap:6px;padding:9px 12px;background:#e2e8f0}
+.captura__barra i{width:9px;height:9px;border-radius:50%;background:#94a3b8}
+.captura img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.captura,.proyecto:hover .captura{transform:none;transition:none}}
+
 /* habilidades */
 .habilidades{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .habilidad{background:var(--marino-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radio);padding:24px}
