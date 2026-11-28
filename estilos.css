@@ -76,6 +76,7 @@ h3{font-size:1.2rem}
 .proyecto__visual--fit{background:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#2563eb)}
 .proyecto__visual--cafe{background:linear-gradient(135deg,#3b2414,#7a4a26 60%,#c98a4b)}
 .proyecto__visual--alacena{background:linear-gradient(135deg,#1e1d1a,#5a2a17 60%,#b4502b)}
+.proyecto__visual--spanflor{background:linear-gradient(135deg,#241b14,#3c6e12 60%,#6fae2b)}
 .proyecto__visual--lavado{background:linear-gradient(135deg,#05070d,#0b1f44 60%,#1167f2)}
 .proyecto__texto{padding:clamp(22px,4vw,40px)}
 .proyecto__tipo{font-size:.82rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin:0 0 .4em}
