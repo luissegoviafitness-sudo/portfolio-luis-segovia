@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almendro · café de barrio en el Realejo (Granada)</title>
+<meta name="description" content="Almendro, café de barrio en el Realejo: café de especialidad, desayunos de obrador y mesas junto a la ventana. Reserva tu mesa desde el móvil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23302A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2323302A'/%3E%3Cpath d='M32 12c9 8 13 17 13 25a13 13 0 0 1-26 0c0-8 4-17 13-25z' fill='%23C46B4E'/%3E%3Cpath d='M32 22v28' stroke='%23F6F1E7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portada.webp" type="image/webp">
+<style>
+  :root{
+    --tinta:#23302A; --salvia:#5F7A61; --salvia-clara:#DCE5D8; --terracota:#C46B4E; --terracota-osc:#A4543A;
+    --crema:#F6F1E7; --papel:#FFFDF8; --gris:#5B635D; --borde:#E2DACB;
+    --radio:18px; --sombra:0 18px 40px -22px rgba(35,48,42,.45);
+    --serif:"Fraunces", Georgia, serif; --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .envoltorio{width:min(1120px,100% - 32px);margin-inline:auto}
+  .salto{position:absolute;left:-999px}.salto:focus{left:16px;top:16px;z-index:99;background:var(--papel);padding:8px 12px;border-radius:8px}
+
+  /* Cabecera */
+  .cabecera{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s, box-shadow .3s}
+  .cabecera.solida{background:rgba(246,241,231,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--borde)}
+  .cabecera .envoltorio{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px/1 var(--serif);letter-spacing:.2px}
+  .marca svg{width:34px;height:34px}
+  .cabecera:not(.solida) .marca,.cabecera:not(.solida) .menu a{color:#fff}
+  .menu{display:flex;gap:22px;align-items:center}
+  .menu a{text-decoration:none;font-weight:500;font-size:15px}
+  .menu a:hover{color:var(--terracota)}
+  .boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:700 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s, background .2s}
+  .boton:active{transform:scale(.97)}
+  .boton--terracota{background:var(--terracota);color:#fff}.boton--terracota:hover{background:var(--terracota-osc)}
+  .boton--claro{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .boton--claro:hover{background:rgba(255,255,255,.24)}
+  .menu .boton{min-height:40px;padding:0 18px;color:#fff}
+  @media (max-width:760px){.menu a:not(.boton){display:none}}
+
+  /* Portada */
+  .portada{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden}
+  .portada picture,.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,24,.35) 0%,rgba(20,28,24,.15) 40%,rgba(20,28,24,.82) 100%)}
+  .portada .envoltorio{position:relative;z-index:1;padding:0 0 clamp(48px,10vh,96px)}
+  .etiqueta{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(95,122,97,.85)}
+  .portada h1{font:700 clamp(44px,8vw,96px)/.98 var(--serif);margin:18px 0 14px;max-width:12ch;letter-spacing:-.5px}
+  .portada p{font-size:clamp(17px,2.2vw,20px);max-width:44ch;margin:0 0 26px;color:#F3EEE4}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .datos-rapidos{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:15px;color:#EAE4D8}
+  .datos-rapidos span::before{content:"●";color:var(--terracota);margin-right:8px;font-size:10px;vertical-align:2px}
+
+  /* Secciones */
+  section{padding:clamp(64px,10vw,112px) 0}
+  .titulo-seccion{font:700 clamp(32px,5vw,52px)/1.05 var(--serif);margin:10px 0 14px;letter-spacing:-.3px}
+  .antetitulo{font:700 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--salvia)}
+  .intro{color:var(--gris);max-width:56ch;margin:0 0 34px}
+
+  /* Carta */
+  .pestanas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .pestanas button{font:700 15px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--borde);background:var(--papel);color:var(--tinta);cursor:pointer}
+  .pestanas button[aria-selected="true"]{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+  .carta{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px}
+  .plato{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px dashed var(--borde)}
+  .plato h3{margin:0;font:600 20px/1.3 var(--serif)}
+  .plato .precio{font:700 17px var(--sans);color:var(--terracota-osc)}
+  .plato p{grid-column:1/-1;margin:0;color:var(--gris);font-size:15px}
+  .plato .marca-plato{font-size:12px;font-weight:700;color:var(--salvia);text-transform:uppercase;letter-spacing:.08em}
+  [hidden]{display:none!important}
+
+  /* Historia */
+  .historia{background:var(--papel)}
+  .historia .envoltorio{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,72px);align-items:center}
+  .historia figure{margin:0;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/5}
+  .historia figure img{width:100%;height:100%;object-fit:cover}
+  .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .cifras div{background:var(--salvia-clara);border-radius:14px;padding:16px}
+  .cifras b{display:block;font:700 30px/1 var(--serif);color:var(--tinta)}
+  .cifras span{font-size:14px;color:var(--gris)}
+  @media (max-width:820px){.historia .envoltorio{grid-template-columns:1fr}}
+
+  /* Galería */
+  .galeria{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:260px 260px;gap:14px}
+  .galeria figure{margin:0;border-radius:var(--radio);overflow:hidden;position:relative}
+  .galeria figure:first-child{grid-row:1/3}
+  .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .galeria figure:hover img{transform:scale(1.04)}
+  .galeria figcaption{position:absolute;left:14px;bottom:14px;background:rgba(246,241,231,.92);padding:6px 12px;border-radius:999px;font:700 13px var(--sans)}
+  @media (max-width:700px){.galeria{grid-template-columns:1fr;grid-template-rows:280px 220px 220px}.galeria figure:first-child{grid-row:auto}}
+
+  /* Reseñas */
+  .resenas{background:var(--tinta);color:var(--crema)}
+  .resenas .antetitulo{color:#A9C2A6}
+  .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .tarjeta{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radio);padding:22px}
+  .tarjeta .estrellas{color:#E7A684;letter-spacing:2px}
+  .tarjeta p{margin:10px 0 14px;font:400 18px/1.5 var(--serif)}
+  .tarjeta small{color:#BFC8C0}
+  .aviso-demo{margin-top:18px;font-size:13px;color:#9FAAA2}
+
+  /* Reservas */
+  .reservas .envoltorio{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,64px);align-items:start}
+  @media (max-width:860px){.reservas .envoltorio{grid-template-columns:1fr}}
+  form{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);padding:clamp(20px,4vw,32px);box-shadow:var(--sombra)}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.fila{grid-template-columns:1fr}}
+  label{display:block;font:700 14px var(--sans);margin:0 0 6px}
+  .campo{margin-bottom:16px}
+  input,select,textarea{width:100%;font:400 16px var(--sans);color:var(--tinta);background:#fff;border:1.5px solid var(--borde);border-radius:12px;padding:12px 14px;min-height:48px}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(196,107,78,.3);border-color:var(--terracota)}
+  .error{color:#A33A1F;font-size:13px;margin-top:4px;min-height:1em}
+  .casilla{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.5 var(--sans);color:var(--gris)}
+  .casilla input{width:20px;min-height:20px;margin-top:2px}
+  .confirmacion{background:var(--salvia-clara);border-radius:14px;padding:16px;margin-top:16px;font-size:15px}
+  .lista-horario{list-style:none;padding:0;margin:0 0 22px}
+  .lista-horario li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--borde)}
+  .lista-horario li.hoy{font-weight:700;color:var(--terracota-osc)}
+  .mapa{border:0;width:100%;height:260px;border-radius:var(--radio);filter:saturate(.7)}
+
+  /* Pie */
+  footer{background:#1A241F;color:#C9D0CA;padding:44px 0 32px;font-size:14px}
+  footer .envoltorio{display:grid;gap:18px}
+  footer a{color:#E7A684}
+  .creditos{font-size:12.5px;color:#8E9A92;line-height:1.7}
+
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="envoltorio">
+    <a class="marca" href="#inicio" aria-label="Almendro, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#23302A"/><path d="M32 12c9 8 13 17 13 25a13 13 0 0 1-26 0c0-8 4-17 13-25z" fill="#C46B4E"/><path d="M32 22v28" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/></svg>
+      Almendro
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#carta">Carta</a>
+      <a href="#historia">Nosotros</a>
+      <a href="#horarios">Horarios</a>
+      <a class="boton boton--terracota" href="#reservas">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada" id="inicio" style="padding:0">
+    <picture>
+      <source srcset="img/portada.webp" type="image/webp">
+      <img src="img/portada.jpg" alt="Barista preparando café con la máquina de espresso en una cafetería luminosa" fetchpriority="high">
+    </picture>
+    <div class="envoltorio">
+      <span class="etiqueta revelar">Café de barrio · El Realejo, Granada</span>
+      <h1 class="revelar">Café lento, pan de obrador y tu mesa de siempre.</h1>
+      <p class="revelar">Tostamos en pequeños lotes, horneamos cada mañana y guardamos la mesa de la ventana para quien la reserva. Pide la tuya en un minuto.</p>
+      <div class="acciones revelar">
+        <a class="boton boton--terracota" href="#reservas">Reservar mesa</a>
+        <a class="boton boton--claro" href="#carta">Ver la carta</a>
+      </div>
+      <div class="datos-rapidos revelar">
+        <span id="estado-hoy">Abierto hoy hasta las <b>20:00</b></span>
+        <span>Opciones sin gluten y veganas</span>
+        <span>Terraza con sombra</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta">
+    <div class="envoltorio">
+      <span class="antetitulo">La carta</span>
+      <h2 class="titulo-seccion">Lo que sale de nuestra barra</h2>
+      <p class="intro">Café de especialidad de origen único, desayunos de obrador y dulces del día. Los precios incluyen IVA.</p>
+      <div class="pestanas" role="tablist" aria-label="Secciones de la carta">
+        <button role="tab" aria-selected="true" aria-controls="carta-cafe" id="tab-cafe">Cafés</button>
+        <button role="tab" aria-selected="false" aria-controls="carta-desayuno" id="tab-desayuno" tabindex="-1">Desayunos</button>
+        <button role="tab" aria-selected="false" aria-controls="carta-dulce" id="tab-dulce" tabindex="-1">Dulces</button>
+      </div>
+      <div class="carta" id="carta-cafe" role="tabpanel" aria-labelledby="tab-cafe">
+        <article class="plato"><h3>Espresso de la casa</h3><span class="precio">1,60 €</span><p>Mezcla de Brasil y Etiopía, notas de cacao y almendra tostada.</p></article>
+        <article class="plato"><h3>Flat white</h3><span class="precio">2,80 €</span><p>Doble ristretto con leche texturizada fina. También con bebida de avena.</p></article>
+        <article class="plato"><h3>Filtro V60 del día</h3><span class="precio">3,20 €</span><p>Origen único que cambia cada semana. Pregunta en barra cuál toca hoy.</p></article>
+        <article class="plato"><h3>Cortado de almendra</h3><span class="precio">2,40 €</span><p>Nuestro clásico: espresso con leche de almendra tostada en casa.<br><span class="marca-plato">La favorita del barrio</span></p></article>
+        <article class="plato"><h3>Cold brew</h3><span class="precio">3,00 €</span><p>Infusionado en frío 16 horas. Solo o con tónica y piel de naranja.</p></article>
+        <article class="plato"><h3>Chocolate a la taza</h3><span class="precio">2,90 €</span><p>Cacao 70 % y canela de Ceilán, espeso como manda la tradición.</p></article>
+      </div>
+      <div class="carta" id="carta-desayuno" role="tabpanel" aria-labelledby="tab-desayuno" hidden>
+        <article class="plato"><h3>Tostada de aguacate</h3><span class="precio">5,50 €</span><p>Pan de masa madre, aguacate, tomate cherry, semillas y aceite de oliva virgen extra de Jaén.</p></article>
+        <article class="plato"><h3>Tostada granaína</h3><span class="precio">3,80 €</span><p>Tomate rallado, aceite de la Alpujarra y jamón. Sin jamón, versión vegana.</p></article>
+        <article class="plato"><h3>Huevos al plato</h3><span class="precio">6,90 €</span><p>Huevos de corral con pisto de la huerta y pan tostado.</p></article>
+        <article class="plato"><h3>Bol de yogur y granola</h3><span class="precio">4,90 €</span><p>Yogur griego, granola de la casa con miel y fruta de temporada.</p></article>
+        <article class="plato"><h3>Desayuno Almendro</h3><span class="precio">7,50 €</span><p>Café a elegir, zumo de naranja natural y tostada o dulce del día.<br><span class="marca-plato">Hasta las 12:00</span></p></article>
+      </div>
+      <div class="carta" id="carta-dulce" role="tabpanel" aria-labelledby="tab-dulce" hidden>
+        <article class="plato"><h3>Tarta de almendra</h3><span class="precio">3,90 €</span><p>Receta de la abuela, sin harina de trigo. Apta para celíacos.</p></article>
+        <article class="plato"><h3>Croissant de mantequilla</h3><span class="precio">2,20 €</span><p>Hojaldrado durante tres días y horneado cada mañana.</p></article>
+        <article class="plato"><h3>Piononos de Santa Fe</h3><span class="precio">1,90 €</span><p>El dulce granadino de siempre, traído cada mañana.</p></article>
+        <article class="plato"><h3>Galleta de avena y chocolate</h3><span class="precio">2,00 €</span><p>Vegana, crujiente por fuera y tierna por dentro.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia" id="historia">
+    <div class="envoltorio">
+      <figure class="revelar"><picture><source srcset="img/local.webp" type="image/webp"><img src="img/local.jpg" alt="Interior de la cafetería con mesas junto a grandes ventanales" loading="lazy" width="934" height="1400"></picture></figure>
+      <div>
+        <span class="antetitulo">Nosotros</span>
+        <h2 class="titulo-seccion revelar">Un almendro en flor en mitad del Realejo</h2>
+        <p class="revelar">Abrimos en una antigua mercería de la cuesta, con el suelo hidráulico de entonces y un almendro en el patio. Queríamos un sitio donde el café se tome sin prisa, el pan se haga en casa y al vecino se le llame por su nombre.</p>
+        <p class="revelar">Trabajamos con tostadores pequeños, hornos de leña de la Vega y aceite de cooperativas andaluzas. Si algo no lo hacemos nosotros, sabemos quién lo hace.</p>
+        <div class="cifras revelar">
+          <div><b>6</b><span>orígenes de café al año</span></div>
+          <div><b>24 h</b><span>de fermentación del pan</span></div>
+          <div><b>32</b><span>plazas y terraza</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-galeria">
+    <div class="envoltorio">
+      <span class="antetitulo">Galería</span>
+      <h2 class="titulo-seccion" id="titulo-galeria">Una mañana en Almendro</h2>
+      <div class="galeria">
+        <figure class="revelar"><picture><source srcset="img/tostada.webp" type="image/webp"><img src="img/tostada.jpg" alt="Tostada de aguacate con tomate en un plato" loading="lazy"></picture><figcaption>Tostada de aguacate</figcaption></figure>
+        <figure class="revelar"><picture><source srcset="img/latte.webp" type="image/webp"><img src="img/latte.jpg" alt="Café con leche con un corazón dibujado en la espuma" loading="lazy"></picture><figcaption>Flat white</figcaption></figure>
+        <figure class="revelar"><picture><source srcset="img/portada.webp" type="image/webp"><img src="img/portada.jpg" alt="Barista sirviendo café" loading="lazy"></picture><figcaption>Nuestra barra</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="resenas" aria-labelledby="titulo-resenas">
+    <div class="envoltorio">
+      <span class="antetitulo">Opiniones</span>
+      <h2 class="titulo-seccion" id="titulo-resenas">Lo que cuentan en el barrio</h2>
+      <div class="tarjetas">
+        <figure class="tarjeta revelar"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>«El cortado de almendra me ha arreglado más de una mañana. Y la mesa de la ventana, reservada desde el móvil, una maravilla.»</p><small>Clienta de ejemplo</small></figure>
+        <figure class="tarjeta revelar"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>«Pan de verdad y café que sabe a algo. Se nota que lo cuidan todo.»</p><small>Cliente de ejemplo</small></figure>
+        <figure class="tarjeta revelar"><div class="estrellas" aria-label="4 de 5">★★★★☆</div><p>«Ideal para desayunar sin prisa. Los fines de semana mejor reservar.»</p><small>Clienta de ejemplo</small></figure>
+      </div>
+      <p class="aviso-demo">Proyecto de demostración con marca ficticia: las opiniones son ejemplos de diseño, no reseñas reales.</p>
+    </div>
+  </section>
+
+  <section class="reservas" id="reservas">
+    <div class="envoltorio">
+      <div id="horarios">
+        <span class="antetitulo">Reservas y horarios</span>
+        <h2 class="titulo-seccion">Tu mesa, sin llamar</h2>
+        <p class="intro">Elige día, hora y cuántos sois. Guardamos la mesa 15 minutos.</p>
+        <ul class="lista-horario" id="horario">
+          <li data-dia="1"><span>Lunes</span><span>Cerrado</span></li>
+          <li data-dia="2"><span>Martes a viernes</span><span>8:00 – 20:00</span></li>
+          <li data-dia="6"><span>Sábado</span><span>9:00 – 21:00</span></li>
+          <li data-dia="0"><span>Domingo</span><span>9:00 – 14:00</span></li>
+        </ul>
+        <iframe class="mapa" title="Mapa del Realejo, Granada" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.5980%2C37.1700%2C-3.5880%2C37.1760&amp;layer=mapnik"></iframe>
+        <p style="font-size:14px;color:var(--gris);margin-top:10px">Cuesta del Realejo (dirección ficticia de demostración) · 18009 Granada</p>
+      </div>
+      <form id="form-reserva" novalidate>
+        <div class="fila">
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required><div class="error" id="e-nombre"></div></div>
+          <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 123 456" required><div class="error" id="e-telefono"></div></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="fecha">Día</label><input id="fecha" name="fecha" type="date" required><div class="error" id="e-fecha"></div></div>
+          <div class="campo"><label for="hora">Hora</label><select id="hora" name="hora" required><option value="">Elige el día primero</option></select><div class="error" id="e-hora"></div></div>
+        </div>
+        <div class="campo"><label for="personas">Personas</label><select id="personas" name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="campo"><label for="nota">Algo que debamos saber (opcional)</label><textarea id="nota" name="nota" maxlength="240" placeholder="Alergias, carrito de bebé, mesa en terraza…"></textarea></div>
+        <div class="campo"><label class="casilla"><input type="checkbox" id="acepto" required> <span>Acepto que Almendro use estos datos solo para gestionar mi reserva.</span></label><div class="error" id="e-acepto"></div></div>
+        <button class="boton boton--terracota" type="submit" style="width:100%">Reservar mesa</button>
+        <div class="confirmacion" id="confirmacion" role="status" hidden></div>
+        <p style="font-size:12.5px;color:var(--gris);margin:12px 0 0">Demostración: la reserva se guarda solo en este navegador y no se envía a ningún sitio.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltorio">
+    <div><b style="font-family:var(--serif);font-size:20px;color:#fff">Almendro</b> · café de barrio · El Realejo, Granada</div>
+    <div>Proyecto de demostración con marca ficticia, diseñado y desarrollado por <a href="../../">Luis Segovia</a>.</div>
+    <div class="creditos">Fotos (Wikimedia Commons):
+      <a href="https://commons.wikimedia.org/wiki/File:Barista_prepares_coffee_in_modern_caf%C3%A9_with_steam_rising_during_busy_morning_hours.jpg" rel="noopener" target="_blank">barista</a>, Shixart1985, CC BY 2.0 ·
+      <a href="https://commons.wikimedia.org/wiki/File:Cozy_cafe_interior_with_stylish_seating_and_large_windows_on_a_quiet_street.jpg" rel="noopener" target="_blank">interior</a>, Shixart1985, CC BY 2.0 ·
+      <a href="https://commons.wikimedia.org/wiki/File:Latte_art_heart_Garden_Caff%C3%A9_Portugal_20190118.jpg" rel="noopener" target="_blank">flat white</a>, Londonjackbooks, CC0 ·
+      <a href="https://commons.wikimedia.org/wiki/File:Avocado_Toast,_M%C3%A9rida,_Yucat%C3%A1n.jpg" rel="noopener" target="_blank">tostada</a>, edenpictures, CC BY 2.0.
+      Imágenes redimensionadas.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script>
+(function(){
+  // Cabecera sólida al bajar
+  var cab=document.getElementById('cabecera');
+  function cabecera(){cab.classList.toggle('solida',window.scrollY>40)}
+  cabecera();window.addEventListener('scroll',cabecera,{passive:true});
+
+  // Pestañas de la carta (accesibles con flechas)
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function activar(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){activar(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];activar(n);n.focus();});});
+
+  // Horario: franjas por día (0=domingo)
+  var HORARIO={0:[9,14],1:null,2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[9,21]};
+  var hoy=new Date().getDay();
+  document.querySelectorAll('#horario li').forEach(function(li){var d=+li.dataset.dia;if(d===hoy||(d===2&&hoy>=2&&hoy<=5))li.classList.add('hoy');});
+  var h=HORARIO[hoy],est=document.getElementById('estado-hoy');
+  if(h){est.innerHTML='Abierto hoy hasta las <b>'+h[1]+':00</b>'}else{var m=HORARIO[(hoy+1)%7];est.innerHTML='Hoy cerramos · mañana desde las <b>'+(m?m[0]:8)+':00</b>'}
+
+  // Reserva simulada (localStorage)
+  var f=document.getElementById('form-reserva'),fecha=f.fecha,hora=f.hora;
+  var iso=function(d){return d.toISOString().slice(0,10)};
+  var hoyD=new Date();hoyD.setHours(0,0,0,0);var max=new Date(hoyD);max.setDate(max.getDate()+60);
+  fecha.min=iso(new Date(hoyD.getTime()-hoyD.getTimezoneOffset()*6e4));fecha.max=iso(new Date(max.getTime()-max.getTimezoneOffset()*6e4));
+  function leer(){try{return JSON.parse(localStorage.getItem('almendro-reservas')||'[]')}catch(e){return []}}
+  function franjas(){
+    hora.innerHTML='';var v=fecha.value;if(!v){hora.innerHTML='<option value="">Elige el día primero</option>';return}
+    var d=new Date(v+'T12:00:00').getDay(),r=HORARIO[d];
+    if(!r){hora.innerHTML='<option value="">Los lunes cerramos</option>';return}
+    var ocupadas=leer().filter(function(x){return x.fecha===v}).map(function(x){return x.hora});
+    var ahora=new Date(),esHoy=v===iso(new Date(ahora.getTime()-ahora.getTimezoneOffset()*6e4));
+    var opciones='<option value="">Elige hora</option>',libres=0;
+    for(var m=r[0]*60;m<=r[1]*60-60;m+=30){
+      var t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+      if(esHoy&&m<=ahora.getHours()*60+ahora.getMinutes()+30)continue;
+      var llena=ocupadas.filter(function(o){return o===t}).length>=3;
+      if(!llena)libres++;
+      opciones+='<option value="'+t+'"'+(llena?' disabled':'')+'>'+t+(llena?' (completo)':'')+'</option>';
+    }
+    hora.innerHTML=libres?opciones:'<option value="">Sin horas libres ese día</option>';
+  }
+  fecha.addEventListener('change',franjas);
+  function err(id,msg){document.getElementById('e-'+id).textContent=msg||'';var c=f.querySelector('#'+id);if(c)c.setAttribute('aria-invalid',msg?'true':'false');return !msg}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true,tel=f.telefono.value.replace(/\s+/g,'');
+    ok&=err('nombre',f.nombre.value.trim().length<2?'Escribe tu nombre.':'');
+    ok&=err('telefono',/^(\+34)?[6789]\d{8}$/.test(tel)?'':'Escribe un teléfono español de 9 cifras.');
+    ok&=err('fecha',!fecha.value?'Elige un día.':(fecha.value<fecha.min||fecha.value>fecha.max)?'Reservamos con hasta 60 días de antelación.':'');
+    ok&=err('hora',!hora.value?'Elige una hora disponible.':'');
+    ok&=err('acepto',f.acepto.checked?'':'Necesitamos tu permiso para guardar la reserva.');
+    if(!ok){var p=f.querySelector('[aria-invalid=true]');if(p)p.focus();return}
+    var r={nombre:f.nombre.value.trim(),telefono:tel,fecha:fecha.value,hora:hora.value,personas:f.personas.value,nota:f.nota.value.trim(),creada:Date.now()};
+    var lista=leer();lista.push(r);
+    try{localStorage.setItem('almendro-reservas',JSON.stringify(lista))}catch(x){}
+    var c=document.getElementById('confirmacion');
+    var dia=new Date(r.fecha+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+    c.hidden=false;c.textContent='¡Hecho, '+r.nombre+'! Mesa para '+r.personas+' el '+dia+' a las '+r.hora+'. Te la guardamos 15 minutos.';
+    f.reset();hora.innerHTML='<option value="">Elige el día primero</option>';
+  });
+
+  // Animaciones con GSAP (respetan «reducir movimiento»)
+  window.addEventListener('load',function(){
+    if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.portada .revelar',{y:28,opacity:0,duration:.9,ease:'power3.out',stagger:.12});
+    gsap.from('.portada img',{scale:1.08,duration:2.4,ease:'power2.out'});
+    gsap.utils.toArray('section:not(.portada) .revelar').forEach(function(el){
+      gsap.from(el,{y:32,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+    gsap.from('.plato',{y:16,opacity:0,duration:.5,stagger:.05,scrollTrigger:{trigger:'#carta',start:'top 75%'}});
+  });
+})();
+</script>
+</body>
+</html>
