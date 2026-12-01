@@ -171,3 +171,5 @@ h3{font-size:1.2rem}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.proyecto__visual--tfg{background:linear-gradient(135deg,#13233f,#1f4fd8 60%,#f3c94b)}
+.proyecto__visual--central{background:linear-gradient(135deg,#07080f,#2a2550 60%,#59e3b0)}
