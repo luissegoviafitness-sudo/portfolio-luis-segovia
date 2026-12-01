@@ -1,0 +1,30 @@
+{
+  "name": "Café Almendro (demo)",
+  "short_name": "Almendro",
+  "lang": "es",
+  "start_url": "/portfolio-luis-segovia/demos/cafe-almendro/",
+  "scope": "/portfolio-luis-segovia/demos/cafe-almendro/",
+  "display": "standalone",
+  "background_color": "#f6ece4",
+  "theme_color": "#7a4e36",
+  "icons": [
+    {
+      "src": "/portfolio-luis-segovia/demos/cafe-almendro/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/portfolio-luis-segovia/demos/cafe-almendro/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/portfolio-luis-segovia/demos/cafe-almendro/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
