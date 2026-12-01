@@ -2,7 +2,7 @@
 
 Web estática (HTML, CSS y JavaScript, sin servidor ni dependencias de compilación).
 
-- `index.html` · portfolio: portada, proyectos (LS Fitness, Spanflor, Truck Nevada, Almendro y La Alacena; Almendro es una demo propia en `demos/cafe-almendro/`), habilidades, idiomas, experiencia, formación y contacto.
+- `index.html` · portfolio: portada, proyectos (LS Fitness, Rituales del Aire, Spanflor, Truck Nevada, Almendro y La Alacena; Almendro es una demo propia en `demos/cafe-almendro/`), habilidades, idiomas, experiencia, formación y contacto.
 - `img/proyectos/` · capturas de cada web (1280×800 en `.jpg` + `.webp` a 640 y 1280), mismo formato que el portfolio de Pablo.
 - `js/` · GSAP 3.15.1 (animaciones; se desactivan con `prefers-reduced-motion`) y `principal.js`.
 - `img/luis.webp|jpg` · foto de portada (800×1000).
