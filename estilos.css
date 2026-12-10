@@ -1,4 +1,4 @@
-/* Portfolio de Luis Segovia · diseño basado en la plantilla «Tinta» (capazero.app, uso comercial permitido) */
+﻿/* Portfolio de Luis Segovia · diseño basado en la plantilla «Tinta» (capazero.app, uso comercial permitido) */
 @font-face{font-family:"Brico";src:url(fuentes/Brico.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"ISerif";src:url(fuentes/ISerif.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"Mono";src:url(fuentes/Mono.woff2) format("woff2");font-weight:300 800;font-display:swap}
@@ -54,7 +54,7 @@ main>section{border-radius:var(--r);margin-bottom:var(--f)}
 #inicio{position:relative;min-height:calc(100svh - 2 * var(--f));overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--g) 5vh}
 .mancha{position:absolute;left:50%;top:44%;width:min(70vw,720px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;filter:url(#goo)}
 .mancha i{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--red)}
-.palabra{position:absolute;left:var(--g);right:var(--g);top:44%;transform:translateY(-55%);z-index:2;text-align:center;font-size:clamp(96px,23vw,400px);mix-blend-mode:multiply;user-select:none}
+.palabra{position:absolute;left:var(--g);right:var(--g);top:44%;transform:translateY(-55%);z-index:2;text-align:center;font-size:clamp(96px,23vw,400px);user-select:none}
 .palabra span{display:inline-block}
 .enjambre{position:absolute;inset:0;z-index:4;pointer-events:none}
 .cursorcito{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:2px;will-change:transform}
